@@ -12894,18 +12894,6 @@
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden)
             SoloAuto.shownAt = Date.now();
-            // Show rarity and percentile only after the XP total has finished revealing.
-            show($('#r-meta'), 'pop-in');
-            {
-                const sh = $('#r-short');
-                if (sh)
-                    show(sh, 'fade-in');
-            }
-            const dup = $('#r-dup');
-            if (dup) {
-                dup.hidden = false;
-                dup.classList.add('pop-in');
-            }
         // retour sur l'onglet : on laisse voir l'écran avant le tirage suivant
         if (document.hidden || !BgRolls.count)
             return;
@@ -13854,6 +13842,18 @@
             vignette.classList.remove('on');
             finished = true;
             SoloAuto.shownAt = Date.now();
+            // Show rarity and percentile only after the XP total has finished revealing.
+            show($('#r-meta'), 'pop-in');
+            {
+                const sh = $('#r-short');
+                if (sh)
+                    show(sh, 'fade-in');
+            }
+            const dup = $('#r-dup');
+            if (dup) {
+                dup.hidden = false;
+                dup.classList.add('pop-in');
+            }
             // Lecteurs d'écran (revue du 2026-11-10) : le résultat est dit une seule fois, à la fin, pas chiffre par chiffre.
             {
                 const live = $('#sr-live');
