@@ -13827,6 +13827,17 @@
                 , 1200);
         }
         );
+        // « Duplicate! » (idée de MereTera, 2026-10-18)
+        step(REVEAL.lifetimeShow, () => show($('#r-life'), 'fade-in'));
+        step(REVEAL.lifetimePause, quick => {
+            const delta = $('#r-life-delta');
+            delta.hidden = false;
+            if (!quick && !reducedMotion)
+                delta.classList.add('float-up');
+            if (ctx.online)
+                countUp($('#r-life-v'), ctx.lifetimeBefore, ctx.lifetimeBefore + a.total, quick ? 0 : REVEAL.lifetimeTick * k, fmt);
+        }
+        );
         step(REVEAL.stats, () => {
             show($('#r-meta'), 'pop-in');
             {
@@ -13841,17 +13852,7 @@
             }
         }
         );
-        // « Duplicate! » (idée de MereTera, 2026-10-18)
-        step(REVEAL.lifetimeShow, () => show($('#r-life'), 'fade-in'));
-        step(REVEAL.lifetimePause, quick => {
-            const delta = $('#r-life-delta');
-            delta.hidden = false;
-            if (!quick && !reducedMotion)
-                delta.classList.add('float-up');
-            if (ctx.online)
-                countUp($('#r-life-v'), ctx.lifetimeBefore, ctx.lifetimeBefore + a.total, quick ? 0 : REVEAL.lifetimeTick * k, fmt);
-        }
-        );
+
         step(REVEAL.lifetimeTick + REVEAL.end, () => {
             vignette.classList.remove('on');
             finished = true;
