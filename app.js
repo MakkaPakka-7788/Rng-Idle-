@@ -12894,6 +12894,18 @@
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden)
             SoloAuto.shownAt = Date.now();
+            // Show rarity and percentile only after the XP total has finished revealing.
+            show($('#r-meta'), 'pop-in');
+            {
+                const sh = $('#r-short');
+                if (sh)
+                    show(sh, 'fade-in');
+            }
+            const dup = $('#r-dup');
+            if (dup) {
+                dup.hidden = false;
+                dup.classList.add('pop-in');
+            }
         // retour sur l'onglet : on laisse voir l'écran avant le tirage suivant
         if (document.hidden || !BgRolls.count)
             return;
@@ -13838,21 +13850,6 @@
                 countUp($('#r-life-v'), ctx.lifetimeBefore, ctx.lifetimeBefore + a.total, quick ? 0 : REVEAL.lifetimeTick * k, fmt);
         }
         );
-        step(REVEAL.stats, () => {
-            show($('#r-meta'), 'pop-in');
-            {
-                const sh = $('#r-short');
-                if (sh)
-                    show(sh, 'fade-in');
-            }
-            const dup = $('#r-dup');
-            if (dup) {
-                dup.hidden = false;
-                dup.classList.add('pop-in');
-            }
-        }
-        );
-
         step(REVEAL.lifetimeTick + REVEAL.end, () => {
             vignette.classList.remove('on');
             finished = true;
